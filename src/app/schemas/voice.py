@@ -1,20 +1,23 @@
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+# Un título solo con espacios no cuenta como título.
+Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
 class TaskCreate(BaseModel):
-    title: str = Field(..., min_length=1)
+    title: Title
     done: bool = False
 
 
 class TaskReplace(BaseModel):
-    title: str = Field(..., min_length=1)
+    title: Title
     done: bool
 
 
 class TaskUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1)
+    title: Title | None = None
     done: bool | None = None
 
 
